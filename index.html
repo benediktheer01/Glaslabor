@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glaslabor · Verpackung entwickeln</title><style>
+:root{--ink:#183c3a;--muted:#6c7c77;--green:#176757;--line:#dce3db;--bg:#f6f7f2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:8px 13px;font-weight:600;transition:background .15s}button:hover:not(:disabled){background:#edf2e9}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e6a858;outline-offset:3px}header{height:80px;padding:0 4%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fffefb}.brand{display:flex;gap:12px;align-items:center;color:var(--ink);font-weight:750;font-size:22px;letter-spacing:-.8px;text-decoration:none}.brand-icon{display:grid;place-items:center;width:35px;height:35px;background:var(--green);color:#fff;border-radius:9px;font-size:26px}.tag{font-size:9px;letter-spacing:1.6px;font-weight:650;border-left:1px solid var(--line);padding-left:16px;margin-left:10px;color:var(--muted)}.primary{background:var(--green);color:white;border-color:var(--green);padding:10px 21px}.primary:hover:not(:disabled){background:#124f44}.primary span{margin-right:8px}main{max-width:1500px;margin:auto;padding:36px 4% 0}.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:750;color:var(--green)}h1{font-size:clamp(25px,2.9vw,41px);line-height:1.15;letter-spacing:-1.4px;margin:12px 0}p{margin:0}.intro p{color:var(--muted);font-size:14px}.step{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--muted);white-space:nowrap;padding-bottom:4px}.step span{font-size:10px;border:1px solid #cfdbd1;border-radius:100%;height:24px;width:24px;display:grid;place-items:center}.step span:first-child{background:#e6eee3;color:var(--green);border:0}.step i{font-style:normal;margin:0 5px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px;align-items:start}.lab{min-width:0}.labbar{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#fffefb;border:1px solid var(--line);border-radius:12px 12px 0 0;font-size:13px}.dot{display:inline-block;background:#6b9885;border-radius:50%;width:7px;height:7px;margin-right:7px}#sizeLabel{color:var(--muted);margin-left:12px;font-size:11px}.tools{display:flex;gap:6px}.tools button{font-size:11px;padding:6px 9px;background:transparent}.canvas-wrap{position:relative;background:#eceee7;background-image:radial-gradient(#cbd1c6 .7px,transparent .7px);background-size:15px 15px;min-height:420px;height:clamp(420px,45vw,540px);border-left:1px solid var(--line);border-right:1px solid var(--line);overflow:hidden}svg{width:100%;height:100%;display:block;touch-action:none;user-select:none}svg [data-id]{cursor:grab;outline:none}svg [data-id]:focus-visible{filter:drop-shadow(0 0 .25px #d6803e)}.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}.empty[hidden]{display:none}.boxicon{font-size:58px;line-height:1;color:#9ba995;margin-bottom:13px}.empty h2{font-size:20px;margin:10px 0;color:#415c4c}.empty p{font-size:13px;line-height:1.8;color:var(--muted)}.view-label{position:absolute;bottom:17px;left:20px;font-size:9px;letter-spacing:1.5px;color:#7f8a7b;pointer-events:none}.view-label span{padding:0 7px}.canvas-footer{display:flex;justify-content:space-between;gap:16px;background:white;border:1px solid var(--line);border-radius:0 0 12px 12px;padding:13px 18px;font-size:11px;color:var(--muted);min-height:44px}.hint{white-space:nowrap;color:#8b958a}#status.error{color:#a34727}.panel{padding:20px;background:#fffefb;border:1px solid var(--line);border-radius:12px;margin-bottom:16px}.paneltitle{display:flex;gap:9px;align-items:center;margin-bottom:13px}.paneltitle h2{font-size:14px;margin:0;letter-spacing:-.2px}.number{font-size:10px;background:#edf1e7;color:var(--green);border-radius:5px;display:grid;place-items:center;width:22px;height:22px}.unit{margin-left:auto;font-size:11px;color:var(--muted)}label{font-size:11px;color:var(--muted)}input{min-width:0;width:100%;display:block;padding:9px 10px;background:#fff;border:1px solid #d6ded3;border-radius:6px;color:var(--ink);margin-top:5px;font-size:16px}.dimensions{display:grid;grid-template-columns:1fr 16px 1fr;gap:10px;align-items:end}.dimensions>span{padding-bottom:9px;text-align:center;color:#94a08d}.micro{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 13px}.full{width:100%;display:flex;justify-content:space-between;font-size:12px}.outline{border-color:#a7bca9;background:#f4f8f0;color:var(--green)}.material-panel{padding-bottom:16px}.material{display:flex;align-items:center;gap:11px;padding:13px 0;touch-action:none;cursor:grab}.material strong{font-size:12px;display:block}.material small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.material button{margin-left:auto;padding:0;border-radius:6px;min-width:25px;height:27px;font-size:18px;font-weight:400}.swatch{width:39px;height:39px;flex-shrink:0;border-radius:6px}.swatch.glass{border-radius:50%;background:#e1f0e9;border:2px solid #63948c;box-shadow:inset 0 0 0 4px #f7fdfa;display:grid;place-items:center}.swatch.glass span{width:23px;height:23px;border:1px solid #b4d1c5;border-radius:50%}.swatch.cardboard{height:30px;background:repeating-linear-gradient(45deg,#bd925b 0 2px,#dfbe90 2px 5px);border:1px solid #b89160}.swatch.foam{background:radial-gradient(circle,#fff 30%,transparent 36%) 0 0/8px 8px,#e2e5e7;border:1px solid #ccd1d4}.swatch.corn{background:repeating-linear-gradient(35deg,#e4dda7 0 3px,#f5efcb 3px 7px);border:1px solid #d8cf95}.divider{font-size:9px;letter-spacing:1.2px;color:#8b9588;border-top:1px solid var(--line);padding-top:15px;margin-top:5px}.tip{border-top:1px solid var(--line);font-size:10px;color:var(--muted);line-height:1.7;margin-top:6px;padding-top:12px}.model-note{display:flex;gap:10px;padding:1px 8px;color:var(--muted);font-size:11px}.model-note>span{font-size:17px}.note{display:flex;gap:14px;border:1px solid #dce4d5;background:#eef2e7;border-radius:10px;padding:18px 20px;margin-top:20px}.note>span{color:#788b57;font-size:24px;line-height:1}.note strong{font-size:12px}.note p{font-size:11px;color:var(--muted);margin-top:4px}.selection{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px;background:white;border:1px solid var(--line);margin-top:12px;border-radius:10px}.selection[hidden]{display:none}.selection strong{font-size:12px}.selection small{display:block;font-size:10px;color:var(--muted)}#resizeControls{display:flex;gap:8px;align-items:end;flex-wrap:wrap}#resizeControls[hidden]{display:none}#resizeControls label{display:flex;align-items:center;gap:4px}#resizeControls input{width:63px;font-size:12px;padding:6px;margin:0}.selection button{font-size:10px;padding:6px 9px}.danger{color:#a34d37;margin-left:auto}footer{display:flex;gap:24px;border-top:1px solid var(--line);margin-top:35px;padding:20px 0;color:#93a08f;font-size:9px;letter-spacing:1px}footer span{letter-spacing:0}footer span:last-child{margin-left:auto}dialog{width:min(800px,95vw);max-height:90vh;border:0;border-radius:17px;padding:30px;color:var(--ink);box-shadow:0 24px 100px #183c3a40}dialog::backdrop{background:#16363170;backdrop-filter:blur(3px)}.dialog-head{display:flex;justify-content:space-between;align-items:center}.dialog-head h2{font-size:27px;letter-spacing:-.8px;margin:6px 0}.dialog-head button{border:0;background:#f0f2ec}.dialog-intro{color:var(--muted);font-size:13px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.metrics>div{border-radius:10px;background:#edf3e9;padding:18px 15px}.metrics span,.metrics small{display:block;font-size:10px;color:var(--muted)}.metrics strong{display:block;font-size:28px;letter-spacing:-1px;margin:8px 0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}td,th{padding:11px 7px;border-bottom:1px solid var(--line)}th{font-size:10px;color:var(--muted);font-weight:500}td:nth-child(n+3),th:nth-child(n+3){text-align:right}.assumption-note{font-size:11px;background:#faf4e6;border-left:3px solid #c9aa6c;padding:13px;margin:20px 0;color:#786b4e}summary{cursor:pointer;font-size:12px;font-weight:650;padding:10px 0}.settings{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}.settings input{font-size:13px}.formula{font-size:11px;line-height:1.7;color:var(--muted);margin-top:10px}.dialog-bottom{font-size:12px;border-top:1px solid var(--line);padding-top:18px;margin-top:22px;color:var(--green)}@media(min-width:1500px){.canvas-wrap{height:550px}}@media(max-width:1050px){.step{display:none}.workspace{grid-template-columns:minmax(0,1fr) 285px;gap:16px}.hint{display:none}.labbar{padding:12px}#sizeLabel{display:block;margin-left:18px}.canvas-wrap{min-height:400px}}@media(max-width:720px){header{height:66px}.tag{display:none}main{padding-top:25px}.intro{margin-bottom:24px}h1{font-size:30px}.workspace{display:flex;flex-direction:column}.lab{width:100%;order:2}aside{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{padding:14px;margin:0}.material-panel .micro,.tip,.model-note{display:none}.paneltitle h2{font-size:12px}.material{padding:7px 0;gap:7px}.material small{display:none}.swatch{width:25px;height:25px}.swatch.glass span{width:13px;height:13px}.divider{font-size:8px;margin:0;padding-top:6px}.material strong{font-size:10px}.canvas-wrap{height:420px;min-height:320px}.selection{align-items:start}footer span:last-child{display:none}dialog{padding:20px}.metrics{gap:7px}.metrics>div{padding:12px 9px}.metrics strong{font-size:23px}.settings{grid-template-columns:1fr 1fr}}
+
+.edit-handles [data-handle="resize"]{cursor:nwse-resize}.edit-handles [data-handle="rotate"]{cursor:crosshair}#itemAngle{width:62px}.selection{position:relative}.material[data-kind="corn"] small{max-width:170px}
+
+select{width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--ink);font:inherit;margin:6px 0 12px}.shake-panel .primary{font-size:12px}.shake-assumptions{margin-top:10px}.shake-assumptions p{font-size:11px;line-height:1.6;color:var(--muted);margin:9px 0}.shake-assumptions summary{font-size:11px}.shake-stage{position:relative;height:360px;background:#eff1e9;border-radius:10px;margin-top:14px;overflow:hidden}.shake-stage svg{height:100%;width:100%}.shake-stage.interactive svg{cursor:grab}.shake-stage.interactive.dragging svg{cursor:grabbing}#shakeProgress{width:100%;height:8px;accent-color:var(--green);margin-top:14px}#shakeProgress[hidden]{display:none}.shake-legend{display:flex;gap:20px;font-size:11px;flex-wrap:wrap}.shake-legend span:nth-child(1){color:#397f6c}.shake-legend span:nth-child(2){color:#946414}.shake-legend span:nth-child(3){color:#b24e35}.shake-actions{display:flex;align-items:center;gap:8px;margin:18px 0;flex-wrap:wrap}.shake-actions label{margin-right:auto;display:flex;align-items:center;gap:6px}.shake-actions input{display:inline-block;width:auto;margin:0}#shakeResult{background:#edf3e9;border-radius:9px;padding:16px}#shakeResult h3{margin:0 0 6px;font-size:20px}#shakeResult p{font-size:12px}.shake-end{display:flex;gap:15px;align-items:center;justify-content:space-between}.shake-end span{font-size:10px}.shake-end button{white-space:nowrap;font-size:12px}
+
+.sensor-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 13px;background:#f4f7f0;border:1px solid var(--line);border-radius:9px;margin-top:12px;font-size:11px}.sensor-bar[hidden]{display:none}.sensor-status{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}.sensor-dot{width:8px;height:8px;border-radius:50%;background:#93a08f;flex-shrink:0}.sensor-dot.active{background:#2d8a68;box-shadow:0 0 0 3px #2d8a6830}.sensor-dot.warn{background:#c98a2c}.accel-meter{display:flex;align-items:center;gap:8px;color:var(--muted)}.accel-track{width:90px;height:7px;background:#dce3db;border-radius:99px;overflow:hidden}.accel-fill{height:100%;width:0%;background:linear-gradient(90deg,#397f6c,#c98a2c 65%,#b24e35);transition:width .06s linear}.mode-pills{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 12px}.mode-pills button{font-size:11px;padding:8px 6px;text-align:center;font-weight:600}.mode-pills button.active{background:#e6eee3;border-color:var(--green);color:var(--green)}
+@media(max-width:720px){.shake-panel{grid-column:1/-1}.shake-panel .micro{display:block}.shake-stage{height:290px}.shake-end{flex-wrap:wrap}}
+
+</style></head>
+<body>
+<header><a class="brand" href="./"><span class="brand-icon">▦</span> Glaslabor <span class="tag">VERPACKUNGSWERKSTATT</span></a><button id="dataButton" class="primary"><span>▥</span> Daten</button></header>
+<main><div class="intro"><div><div class="eyebrow">EXPERIMENTIEREN · ABWÄGEN · BEGRÜNDEN</div><h1>Gute Verpackung beginnt<br>mit einer guten Idee.</h1><p>Wie schützt du möglichst viele Gläser mit möglichst wenig Material?</p></div><div class="step"><span>01</span> Entwurf entwickeln <i>→</i> <span>02</span> Daten reflektieren</div></div>
+<div class="workspace"><section class="lab"><div class="labbar"><div><span class="dot"></span> <strong>Dein Karton</strong> <span id="sizeLabel">Noch nicht angelegt</span></div><div class="tools"><button id="undo" title="Letzten Schritt rückgängig machen" disabled>↶ <span>Zurück</span></button><button id="reset" disabled>Leeren</button></div></div>
+<div class="canvas-wrap" id="canvasWrap"><svg id="scene" viewBox="-4 -4 40 32" aria-label="Karton in der Vogelperspektive" role="group"><defs><pattern id="grid" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M 1 0 L 0 0 0 1" fill="none" stroke="#b7a588" stroke-width=".025" opacity=".45"/></pattern><pattern id="cardboard" width=".65" height=".65" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".65" height=".65" fill="#d4a969"/><path d="M 0 0 V .65" stroke="#aa7d43" stroke-width=".16"/></pattern><pattern id="foam" width=".9" height=".9" patternUnits="userSpaceOnUse"><rect width=".9" height=".9" fill="#e5e8ec"/><circle cx=".35" cy=".35" r=".22" fill="#fafbfc" stroke="#c6cbd0" stroke-width=".04"/></pattern><pattern id="corn" width="1.3" height="1.3" patternUnits="userSpaceOnUse"><rect width="1.3" height="1.3" fill="#ebe5b2"/><path d="M .25 .35 Q .8 .05 1 .7 M .1 1 Q .7 .65 .8 1.25" stroke="#c9bd75" stroke-width=".22" fill="none" stroke-linecap="round"/></pattern></defs><g id="drawing"></g></svg>
+<div class="empty" id="empty"><span class="boxicon">▱</span><h2>Dein Entwurf startet hier.</h2><p>Lege rechts die Innenmaße deines Kartons fest.<br>Danach ziehst du Gläser und Material hinein.</p></div><div class="view-label">DRAUFSICHT <span>·</span> RASTER 1 CM</div></div>
+<div class="canvas-footer"><span id="status" role="status" aria-live="polite">Zuerst einen Karton anlegen.</span><span class="hint">Ecken ziehen · Grün drehen</span></div>
+<div id="selection" class="selection" hidden><div><strong id="selName"></strong><small id="selInfo"></small></div><div id="resizeControls"><label>Länge <input id="itemW" type="number" min="0.5" max="120" step="0.5"> cm</label><label>Breite <input id="itemH" type="number" min="0.5" max="120" step="0.5"> cm</label><label>Winkel <input id="itemAngle" type="number" step="1" value="0"> °</label><button id="resizeItem">Anpassen</button><button id="rotate">↻ 90°</button></div><button id="deleteItem" class="danger">Entfernen</button></div>
+<div class="note"><span>↗</span><div><strong>Was bedeutet „optimal“ für euch?</strong><p>Mehr Gläser, weniger Gewicht oder geringere Kosten? Entwickelt einen Entwurf und begründet eure Entscheidungen.</p></div></div></section>
+<aside><section class="panel"><div class="paneltitle"><span class="number">1</span><h2>Karton festlegen</h2><span class="unit">cm</span></div><form id="boxForm"><div class="dimensions"><label>Länge<input id="boxW" type="number" value="32" min="9" max="120" step="0.5" required></label><span>×</span><label>Breite<input id="boxH" type="number" value="24" min="9" max="120" step="0.5" required></label></div><p class="micro">Innenmaße · 9 bis 120 cm</p><button class="outline full" id="applyBox">Karton anlegen <span>→</span></button></form></section>
+<section class="panel material-panel"><div class="paneltitle"><span class="number">2</span><h2>Packen & ausprobieren</h2></div><p class="micro">In den Karton ziehen oder mit + hinzufügen.</p><div class="palette" id="palette">
+<div class="material" data-kind="glass"><div class="swatch glass"><span></span></div><div><strong>Trinkglas</strong><small>Ø 8,5 cm · 285 g</small></div><button aria-label="Trinkglas hinzufügen" data-add="glass" disabled>+</button></div>
+<div class="divider">VERPACKUNGSMATERIAL</div>
+<div class="material" data-kind="cardboard"><div class="swatch cardboard"></div><div><strong>Pappe</strong><small>Trennstreifen · 8,5 × 0,5 cm</small></div><button aria-label="Pappe hinzufügen" data-add="cardboard" disabled>+</button></div>
+<div class="material" data-kind="foam"><div class="swatch foam"></div><div><strong>Styropor</strong><small>Polsterblock · 4 × 2 cm</small></div><button aria-label="Styropor hinzufügen" data-add="foam" disabled>+</button></div>
+<div class="material" data-kind="corn"><div class="swatch corn"></div><div><strong>Mais-Füllmaterial</strong><small>Füllt automatisch alle Zwischenräume</small></div><button aria-label="Zwischenräume mit Mais füllen" data-add="corn" disabled>+</button></div>
+</div><div class="tip">Pappe & Styropor auswählen: Eckpunkte ziehen, grünen Griff drehen. Mais füllt alle freien Zwischenräume automatisch.</div></section>
+<section class="panel shake-panel"><div class="paneltitle"><span class="number">3</span><h2>Verpackung testen</h2></div><p class="micro">Schüttle dein Handy/Tablet direkt – oder teste mit der standardisierten 6-Sekunden-Bewegung.</p>
+<label>Testmodus</label>
+<div class="mode-pills" role="group" aria-label="Testmodus wählen">
+  <button type="button" id="modeInteractive" class="active">Interaktiv (Sensor)</button>
+  <button type="button" id="modeAuto">Automatisch (6 s)</button>
+</div>
+<div id="interactiveOptions">
+  <label for="sensorSensitivity">Sensor-Empfindlichkeit</label>
+  <select id="sensorSensitivity"><option value="0.7">Niedrig (0,7×)</option><option value="1" selected>Normal (1,0×)</option><option value="1.5">Empfindlich (1,5×)</option></select>
+</div>
+<div id="autoOptions" hidden>
+  <label for="shakeLevel">Belastungsstufe</label>
+  <select id="shakeLevel"><option value="light">Leicht</option><option value="medium" selected>Mittel</option><option value="strong">Stark</option></select>
+</div>
+<button class="primary full" id="startShake">Schütteltest starten <span>↔</span></button><details class="shake-assumptions"><summary>Annahmen des Tests</summary><p>Im <strong>interaktiven Modus</strong> reagiert die Simulation direkt auf die Bewegungssensoren (Beschleunigungssensor) von Smartphone oder Tablet. Ohne Sensor (z. B. am PC) lässt sich der Karton direkt mit Maus, Touch oder Pfeiltasten schütteln.</p><p>Im <strong>automatischen Modus</strong> läuft 6 Sekunden lang die gleiche Bewegungsfolge ab – ideal für faire Vergleiche. Pappe und Styropor gelten als fest im Karton fixiert. Alle Gläser starten unbeschädigt.</p><p>Freie Gläser bewegen sich und stoßen an Wände, andere Gläser oder Polster. Mais füllt die freien Räume und bremst die Bewegung überall. Die Dämpfung ist pauschal; Dicke, Verformung, Druck und Materialversagen sind nicht modelliert.</p><label for="breakThreshold">Bruchschwelle im Lernmodell (15–80)<input id="breakThreshold" type="number" min="15" max="80" step="1" value="32"></label><p>Je niedriger die Schwelle, desto empfindlicher die Gläser. Keine gemessene Materialkennzahl. Ab 45 % Schadensindex entstehen Risse, ab 100 % gilt ein Glas als zerbrochen. Der Index ist keine Bruchwahrscheinlichkeit.</p><p>Rechenregel: Bei gedämpfter Stoßgeschwindigkeit v &gt; 8 cm/s steigt der Schadensindex um 0,45 × (v / Schwelle)². Stoßfaktoren: Glas 1, Wand 0,85, Pappe 0,6, Styropor 0,25; Mais zusätzlich 0,45. Bewegungsdämpfung: 1,5/s ohne Mais, 18/s mit Mais. Alle Werte sind didaktisch gewählt, nicht experimentell kalibriert.</p><p>Zerbrochene Gläser werden mit Bruchlinien dargestellt und bleiben für weitere Kollisionen kreisförmig. Scherben, Stapelung und vertikale Stöße werden nicht simuliert. Kein Nachweis der Transportsicherheit.</p></details></section><div class="model-note"><span>ⓘ</span><p>Ein Modell zum Nachdenken.<br>Die Draufsicht prüft Platzbedarf, nicht die tatsächliche Transportsicherheit.</p></div></aside></div>
+<footer>GLASLABOR <span>Eine Aufgabe. Viele mögliche Lösungen.</span><span>2D · Eine Lage · Maßstabstreu</span></footer></main>
+<dialog id="dataDialog"><div class="dialog-head"><div><div class="eyebrow">DEIN ENTWURF IN ZAHLEN</div><h2>Daten & Modellierung</h2></div><button id="closeData" aria-label="Daten schließen">✕</button></div><p class="dialog-intro">Eine rechnerische Perspektive auf deine Verpackung.</p><div class="metrics"><div><span>Trinkgläser</span><strong id="count">0</strong><small>je 285 g · Ø 8,5 cm</small></div><div><span>Gesamtgewicht</span><strong id="weight">0 g</strong><small>Gläser + Karton + Material</small></div><div><span>Verpackungskosten ≈</span><strong id="cost">0,00 €</strong><small>Karton + Material · ohne Gläser</small></div></div><div class="tablewrap"><table><thead><tr><th>Bestandteil</th><th>Menge / Basis</th><th>Gewicht</th><th>Kosten ≈</th></tr></thead><tbody id="breakdown"></tbody></table></div><div class="assumption-note">Modellwerte für die Lernaufgabe, keine Marktpreise. Mais füllt automatisch alle freien Zwischenräume in der Draufsicht. Füllbereiche und Trennstreifen reichen rechnerisch über die gesamte Kartonhöhe. Boden- und Deckelpolster, Klebeband, Versand, Verschnitt und Schutzwirkung werden nicht modelliert.</div>
+<details><summary>Modellannahmen ansehen & ändern</summary><div class="settings"><label>Kartonhöhe (cm)<input id="height" type="number" min="1" max="100" step="1" value="12"></label><label>Karton-Flächengewicht (g/m²)<input id="boxDensity" type="number" min="1" max="2000" value="500"></label><label>Kartonpreis (€/m²)<input id="boxRate" type="number" min="0" max="100" step="0.1" value="2.5"></label><label>Pappe-Dichte (g/cm³)<input id="cardDensity" type="number" min="0.001" max="2" step="0.001" value="0.12"></label><label>Pappe-Preis (€/Liter)<input id="cardRate" type="number" min="0" max="100" step="0.01" value="0.5"></label><label>Styropor-Dichte (g/cm³)<input id="foamDensity" type="number" min="0.001" max="2" step="0.001" value="0.02"></label><label>Styropor-Preis (€/Liter)<input id="foamRate" type="number" min="0" max="100" step="0.01" value="0.25"></label><label>Mais-Schüttdichte (g/cm³)<input id="cornDensity" type="number" min="0.001" max="2" step="0.001" value="0.01"></label><label>Mais-Preis (€/Liter)<input id="cornRate" type="number" min="0" max="100" step="0.01" value="0.2"></label></div><p class="formula">Geschlossener Karton: Fläche = 2 × (L × B + L × H + B × H). Materialvolumen = belegte Grundfläche × H. Mais-Füllung = freie Kartonfläche × H (ohne Gläser, Pappe und Styropor). Materialgewicht = Volumen × Dichte. Kosten = Fläche × Flächenpreis bzw. Volumen in Litern × Literpreis.</p><p class="formula">Die Höhe ist eine Rechenannahme. Da die Glashöhe nicht vorgegeben ist, wird die vertikale Passung nicht geprüft. Die Materialdichten sind vereinfachte effektive Dichten einschließlich Hohlräumen.</p></details><div class="dialog-bottom">Vergleicht verschiedene Entwürfe. Welche Zielkonflikte werden sichtbar?</div></dialog>
+<dialog id="shakeDialog"><div class="dialog-head"><div><div class="eyebrow">VEREINFACHTES LERNMODELL</div><h2 id="shakeState">Schütteltest</h2></div><button id="closeShake" aria-label="Schütteltest schließen">✕</button></div><p class="dialog-intro" id="shakeHint">Dein Entwurf bleibt unverändert.</p>
+<div id="sensorBar" class="sensor-bar" hidden>
+  <div class="sensor-status"><span id="sensorDot" class="sensor-dot"></span><span id="sensorStatusText">Sensor wird initialisiert…</span></div>
+  <div class="accel-meter"><span>Belastung</span><div class="accel-track"><div id="accelFill" class="accel-fill"></div></div><span id="accelValue">0,0 m/s²</span></div>
+</div>
+<div class="shake-stage" id="shakeStage"><svg id="shakeScene" tabindex="0" role="img" aria-label="Simulation: Gläser bewegen sich im geschüttelten Karton"><defs><pattern id="shake-corn" width="1.3" height="1.3" patternUnits="userSpaceOnUse"><rect width="1.3" height="1.3" fill="#ebe5b2"/><path d="M .25 .35 Q .8 .05 1 .7 M .1 1 Q .7 .65 .8 1.25" stroke="#c9bd75" stroke-width=".22" fill="none" stroke-linecap="round"/></pattern><pattern id="shake-foam" width=".9" height=".9" patternUnits="userSpaceOnUse"><rect width=".9" height=".9" fill="#e5e8ec"/><circle cx=".35" cy=".35" r=".22" fill="#fff"/></pattern><pattern id="shake-card" width=".65" height=".65" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".65" height=".65" fill="#d4a969"/><path d="M 0 0 V .65" stroke="#aa7d43" stroke-width=".16"/></pattern></defs><g id="shakeDrawing"></g></svg></div><progress id="shakeProgress" max="720" value="0" aria-label="Fortschritt des Schütteltests"></progress><p id="shakeLive" class="micro"></p><div class="shake-legend"><span>● Unbeschädigt</span><span>◈ Risse</span><span>✕ Zerbrochen</span></div><div class="shake-actions"><label><input id="reduceShake" type="checkbox"> Kartonbewegung reduzieren</label><button id="stopShake">Abbrechen</button><button id="repeatShake" disabled>Erneut testen</button></div><section id="shakeResult" hidden aria-live="polite"><h3 id="shakeSummary"></h3><p id="shakeDetails"></p><details><summary>Ergebnisse je Glas</summary><div class="tablewrap"><table><thead><tr><th>Glas</th><th>Zustand</th><th>Stärkster Stoß gegen</th><th>Schadensindex</th></tr></thead><tbody id="shakeRows"></tbody></table></div></details></section><div class="dialog-bottom shake-end"><span>Simulation mit frei gewählten Annahmen – keine reale Bruchprognose.</span><button class="primary" id="improveShake">Entwurf verbessern</button></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), names={glass:'Trinkglas',cardboard:'Pappe',foam:'Styropor',corn:'Mais-Füllmaterial'}, defaults={glass:[8.5,8.5],cardboard:[8.5,.5],foam:[4,2],corn:[4,4]};
+let box=null,items=[],selected=null,serial=0,history=[],drag=null;
+const settingsIds=['height','boxDensity','boxRate','cardDensity','cardRate','foamDensity','foamRate','cornDensity','cornRate'];
+const fmt=(n,d=1)=>n.toLocaleString('de-DE',{maximumFractionDigits:d}), money=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+function say(t,error=false){$('status').textContent=t;$('status').classList.toggle('error',error)}
+function snapshot(){history.push(JSON.stringify({box,items,serial}));if(history.length>40)history.shift()}
+function save(){try{localStorage.setItem('glaslabor-v1',JSON.stringify({box,items,serial,settings:Object.fromEntries(settingsIds.map(id=>[id,$(id).value]))}))}catch{}}
+const radians=a=>(a.angle||0)*Math.PI/180;
+function axes(a){const t=radians(a);return [{x:Math.cos(t),y:Math.sin(t)},{x:-Math.sin(t),y:Math.cos(t)}]}
+function corners(a){const [u,v]=axes(a);return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([sx,sy])=>({x:a.x+sx*a.w/2*u.x+sy*a.h/2*v.x,y:a.y+sx*a.w/2*u.y+sy*a.h/2*v.y}))}
+function intersects(a,b){
+ if(a.kind==='corn'||b.kind==='corn')return false;
+ if(a.kind==='glass'&&b.kind==='glass')return Math.hypot(a.x-b.x,a.y-b.y)<8.5-1e-6;
+ if(a.kind==='glass'||b.kind==='glass'){const c=a.kind==='glass'?a:b,r=a.kind==='glass'?b:a,[u,v]=axes(r),x=c.x-r.x,y=c.y-r.y;const dx=Math.max(Math.abs(x*u.x+y*u.y)-r.w/2,0),dy=Math.max(Math.abs(x*v.x+y*v.y)-r.h/2,0);return dx*dx+dy*dy<4.25**2-1e-6}
+ const ac=corners(a),bc=corners(b);return [...axes(a),...axes(b)].every(u=>{const ap=ac.map(p=>p.x*u.x+p.y*u.y),bp=bc.map(p=>p.x*u.x+p.y*u.y);return Math.min(Math.max(...ap),Math.max(...bp))-Math.max(Math.min(...ap),Math.min(...bp))>1e-6});
+}
+function fits(a,arr=items,b=box){if(!b)return false;if(a.kind==='corn')return true;const points=a.kind==='glass'?[{x:a.x-4.25,y:a.y-4.25},{x:a.x+4.25,y:a.y+4.25}]:corners(a);return points.every(p=>p.x>=-1e-6&&p.y>=-1e-6&&p.x<=b.w+1e-6&&p.y<=b.h+1e-6)&&!arr.some(other=>other.id!==a.id&&intersects(a,other))}
+function freeArea(){return box?Math.max(0,box.w*box.h-items.filter(a=>a.kind!=='corn').reduce((sum,a)=>sum+(a.kind==='glass'?Math.PI*4.25**2:a.w*a.h),0)):0}
+function fillCorn(){if(!box)return;const existing=items.find(a=>a.kind==='corn');if(existing){selected=existing.id;render();say('Mais-Füllmaterial passt sich bereits allen freien Zwischenräumen an.');return}snapshot();const a=fresh('corn');serial=a.id;items.push(a);selected=a.id;render();save();say('Alle freien Zwischenräume sind mit Mais gefüllt. Die Füllung passt sich bei Änderungen automatisch an.')}
+function cornLayer(){const corn=items.find(a=>a.kind==='corn');if(!corn)return '';const solids=items.filter(a=>a.kind!=='corn').map(a=>drag&&drag.item.id===a.id&&fits(drag.item)?drag.item:a);const holes=solids.map(a=>a.kind==='glass'?`<circle cx="${a.x}" cy="${a.y}" r="4.25" fill="black"/>`:`<rect x="${a.x-a.w/2}" y="${a.y-a.h/2}" width="${a.w}" height="${a.h}" transform="rotate(${a.angle||0} ${a.x} ${a.y})" fill="black"/>`).join('');return `<defs><mask id="corn-space" maskUnits="userSpaceOnUse" x="0" y="0" width="${box.w}" height="${box.h}"><rect width="${box.w}" height="${box.h}" fill="white"/>${holes}</mask></defs><g data-id="${corn.id}" tabindex="0" role="button" aria-label="Mais-Füllung, alle freien Zwischenräume. Entfernen löscht die Füllung."><rect width="${box.w}" height="${box.h}" fill="url(#corn)" mask="url(#corn-space)"/></g>`}
+function handles(a){if(a.kind==='glass'||a.kind==='corn')return '';const {x,y,w,h}=a;return `<g class="edit-handles">${[[-1,-1],[1,-1],[1,1],[-1,1]].map(([sx,sy])=>`<circle data-handle="resize" data-sx="${sx}" data-sy="${sy}" cx="${x+sx*w/2}" cy="${y+sy*h/2}" r=".4" fill="white" stroke="#176757" stroke-width=".1"><title>Größe ziehen</title></circle>`).join('')}<path d="M ${x} ${y-h/2} v -1.2" stroke="#176757" stroke-width=".08" pointer-events="none"/><circle data-handle="rotate" cx="${x}" cy="${y-h/2-1.2}" r=".45" fill="#176757" stroke="white" stroke-width=".1"><title>Frei drehen</title></circle></g>`}
+function transformed(a,p,mode,sx=1,sy=1){if(mode==='rotate')return {...a,angle:(Math.round(Math.atan2(p.y-a.y,p.x-a.x)*180/Math.PI+90)+360)%360};const [u,v]=axes(a),anchor={x:a.x-sx*a.w/2*u.x-sy*a.h/2*v.x,y:a.y-sx*a.w/2*u.y-sy*a.h/2*v.y},dx=p.x-anchor.x,dy=p.y-anchor.y,w=Math.max(.5,Math.min(120,Math.round(sx*(dx*u.x+dy*u.y)*10)/10)),h=Math.max(.5,Math.min(120,Math.round(sy*(dx*v.x+dy*v.y)*10)/10));return {...a,w,h,x:anchor.x+sx*w/2*u.x+sy*h/2*v.x,y:anchor.y+sx*w/2*u.y+sy*h/2*v.y}}
+function fresh(kind){return {id:serial+1,kind,w:defaults[kind][0],h:defaults[kind][1],x:0,y:0,angle:0}}
+function glyph(a,ghost=false,valid=true){const {x,y,w,h,kind,id}=a;const active=selected===id;const stroke=!valid?'#b35139':active?'#176757':kind==='glass'?'#64978d':kind==='cardboard'?'#99753f':kind==='foam'?'#aab5b9':'#b3a36c';const shape=kind==='glass'?`<circle cx="${x}" cy="${y}" r="4.25" fill="#e9f5ee" fill-opacity=".94" stroke="${stroke}" stroke-width="${active?.19:.1}"/><circle cx="${x}" cy="${y}" r="3.7" fill="none" stroke="#9bbeb1" stroke-width=".07"/><circle cx="${x}" cy="${y}" r="2.9" fill="#d4e8de" fill-opacity=".45" stroke="#b7d2c7" stroke-width=".05"/><path d="M ${x-2.7} ${y-1.6} Q ${x-2} ${y-3} ${x-.7} ${y-3.1}" stroke="white" stroke-width=".23" stroke-linecap="round" fill="none"/>`:`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx=".08" fill="url(#${kind})" stroke="${stroke}" stroke-width="${active?.16:.07}"/>`;return `<g transform="rotate(${kind==='glass'?0:(a.angle||0)} ${x} ${y})" ${ghost?'':`data-id="${id}" tabindex="0" role="button" aria-label="${names[kind]}, ${fmt(w)} mal ${fmt(h)} cm. Pfeiltasten bewegen, Entfernen löscht."`} opacity="${ghost?.65:1}">${shape}${active?`<rect x="${x-w/2-.28}" y="${y-h/2-.28}" width="${w+.56}" height="${h+.56}" rx=".2" fill="none" stroke="${stroke}" stroke-width=".07" stroke-dasharray=".3 .2" pointer-events="none"/>`:''}${active&&!ghost?handles(a):''}</g>`}
+function render(){
+ $('empty').hidden=!!box;$('reset').disabled=!items.length;$('undo').disabled=!history.length;document.querySelectorAll('[data-add]').forEach(b=>b.disabled=!box);$('applyBox').innerHTML=box?'Maße übernehmen <span>→</span>':'Karton anlegen <span>→</span>';
+ $('sizeLabel').textContent=box?`${fmt(box.w)} × ${fmt(box.h)} cm innen`:'Noch nicht angelegt';
+ if(!box){$('drawing').innerHTML='';return}
+ $('scene').setAttribute('viewBox',`-4 -4 ${box.w+8} ${box.h+8}`);
+ let html=`<rect x="-.65" y="-.65" width="${box.w+1.3}" height="${box.h+1.3}" rx=".15" fill="#bc9b6b"/><rect width="${box.w}" height="${box.h}" fill="#f6ead3"/><rect width="${box.w}" height="${box.h}" fill="url(#grid)"/><path d="M 0 -1.8 H ${box.w} M 0 -2.1 V -1.5 M ${box.w} -2.1 V -1.5 M -1.8 0 V ${box.h} M -2.1 0 H -1.5 M -2.1 ${box.h} H -1.5" stroke="#7a8b79" stroke-width=".06"/><text x="${box.w/2}" y="-2.2" text-anchor="middle" font-size=".75" fill="#6b7e69">${fmt(box.w)} cm</text><text transform="translate(-2.3 ${box.h/2}) rotate(-90)" text-anchor="middle" font-size=".75" fill="#6b7e69">${fmt(box.h)} cm</text>`;
+ html+=cornLayer();const visible=items.filter(a=>a.kind!=='corn'&&(!drag||drag.item.id!==a.id||drag.isNew));html+=visible.filter(a=>a.id!==selected).map(a=>glyph(a)).join('');html+=visible.filter(a=>a.id===selected).map(a=>glyph(a)).join('');if(drag&&drag.over)html+=glyph(drag.item,true,fits(drag.item));$('drawing').innerHTML=html;updateSelection();updateData();
+}
+function updateSelection(){const a=items.find(a=>a.id===selected);$('selection').hidden=!a;if(!a)return;$('selName').textContent=names[a.kind];$('selInfo').textContent=a.kind==='glass'?'Ø 8,5 cm · 285 g':a.kind==='corn'?`Automatische Füllung · ${fmt(freeArea())} cm² freie Fläche`:'Eckpunkte ziehen · grünen Griff zum Drehen ziehen';$('resizeControls').hidden=a.kind==='glass'||a.kind==='corn';$('itemW').value=a.w;$('itemH').value=a.h;$('itemAngle').value=a.angle||0}
+$('boxForm').addEventListener('submit',e=>{e.preventDefault();const b={w:Number($('boxW').value),h:Number($('boxH').value)};if(!Number.isFinite(b.w)||!Number.isFinite(b.h)||b.w<9||b.h<9||b.w>120||b.h>120)return;if(items.some(a=>!fits(a,items,b))){say('Der kleinere Karton passt nicht zu deinem Entwurf. Verschiebe oder entferne zuerst Bausteine.',true);return}snapshot();box=b;render();save();say('Karton bereit. Ziehe Gläser und Material hinein.')});
+function add(kind){if(!box)return;if(kind==='corn'){fillCorn();return;}let a=fresh(kind),found=false;for(let y=a.h/2;y<=box.h-a.h/2+.001&&!found;y+=.25){for(let x=a.w/2;x<=box.w-a.w/2+.001;x+=.25){a.x=x;a.y=y;if(fits(a)){found=true;break}}}if(!found){say('Kein passender freier Platz. Verändere den Entwurf oder die Kartonmaße.',true);return}snapshot();serial=a.id;items.push(a);selected=a.id;render();save();say(`${names[kind]} hinzugefügt.`)}
+$('palette').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)add(b.dataset.add)});
+function coords(e){const p=new DOMPoint(e.clientX,e.clientY),m=$('scene').getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:-1000,y:-1000}}
+function startDrag(e,a,isNew){if(e.button!==0||!box)return;e.preventDefault();(isNew?$('palette'):$('scene')).setPointerCapture?.(e.pointerId);if(a.kind==='corn'&&!isNew){selected=a.id;render();say('Die Mais-Füllung passt sich automatisch an. Über Entfernen kannst du sie löschen.');return}const p=coords(e);drag={item:{...a},original:a,isNew,dx:isNew?0:p.x-a.x,dy:isNew?0:p.y-a.y,startX:e.clientX,startY:e.clientY,moved:false,over:!isNew};if(!isNew)selected=a.id;render()}
+$('palette').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const el=e.target.closest('[data-kind]');if(el)startDrag(e,fresh(el.dataset.kind),true)});
+$('scene').addEventListener('pointerdown',e=>{const g=e.target.closest('[data-id]');if(g){const a=items.find(a=>a.id===Number(g.dataset.id));const handle=e.target.closest('[data-handle]');startDrag(e,a,false);if(handle&&drag){drag.mode=handle.dataset.handle;drag.sx=Number(handle.dataset.sx);drag.sy=Number(handle.dataset.sy)}}else{selected=null;updateSelection();render()}});
+window.addEventListener('pointermove',e=>{if(!drag)return;const p=coords(e);drag.moved=drag.moved||Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>3;if(drag.mode){drag.item=transformed(drag.original,p,drag.mode,drag.sx,drag.sy);drag.over=true}else{drag.item.x=Math.round((p.x-drag.dx)*4)/4;drag.item.y=Math.round((p.y-drag.dy)*4)/4;drag.over=p.x>=0&&p.y>=0&&p.x<=box.w&&p.y<=box.h}render()});
+window.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;if(!d.moved&&!d.isNew){render();return}if(d.isNew&&d.item.kind==='corn'&&d.over){fillCorn();return}if(d.over&&fits(d.item)){snapshot();if(d.isNew){serial=d.item.id;items.push(d.item)}else items=items.map(a=>a.id===d.item.id?d.item:a);selected=d.item.id;say(`${names[d.item.kind]} platziert.`);save()}else say('Hier ist kein freier Platz. Bausteine müssen vollständig im Karton liegen und dürfen sich nicht überlappen.',true);render()});
+window.addEventListener('pointercancel',()=>{drag=null;render()});
+function remove(){if(selected==null)return;snapshot();items=items.filter(a=>a.id!==selected);selected=null;render();save();say('Baustein entfernt.')}
+$('deleteItem').onclick=remove;
+function changeSize(rotate=false){const a=items.find(a=>a.id===selected);if(!a||a.kind==='glass'||a.kind==='corn')return;const n={...a,w:rotate?a.w:Number($('itemW').value),h:rotate?a.h:Number($('itemH').value),angle:rotate?((a.angle||0)+90)%360:Number($('itemAngle').value)};if(!Number.isFinite(n.angle)||!Number.isFinite(n.w)||!Number.isFinite(n.h)||n.w<.5||n.h<.5||n.w>120||n.h>120){say('Materialmaße müssen zwischen 0,5 und 120 cm liegen.',true);return}if(!fits(n)){say('Die neuen Maße passen hier nicht. Verschiebe den Baustein zuerst.',true);return}snapshot();items=items.map(i=>i.id===n.id?n:i);render();save();say(rotate?'Material gedreht.':'Materialmaße angepasst.')}
+$('resizeItem').onclick=()=>changeSize();$('rotate').onclick=()=>changeSize(true);
+$('scene').addEventListener('keydown',e=>{const id=Number(e.target.closest('[data-id]')?.dataset.id);if(!id)return;selected=id;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();remove();return}if(e.key.toLowerCase()==='r'){e.preventDefault();changeSize(true);return}if(e.key==='Enter'||e.key===' '){e.preventDefault();render();$('scene').querySelector(`[data-id="${id}"]`)?.focus();return}const moves={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,-.25],ArrowDown:[0,.25]};if(!moves[e.key])return;e.preventDefault();const a=items.find(a=>a.id===id),v=moves[e.key],n={...a,x:a.x+v[0]*(e.shiftKey?4:1),y:a.y+v[1]*(e.shiftKey?4:1)};if(fits(n)){snapshot();items=items.map(a=>a.id===id?n:a);render();save();$('scene').querySelector(`[data-id="${id}"]`)?.focus()}else say('Bewegung durch Kartonrand oder anderen Baustein begrenzt.',true)});
+$('undo').onclick=()=>{if(!history.length)return;const s=JSON.parse(history.pop());box=s.box;items=s.items;serial=s.serial;selected=null;if(box){$('boxW').value=box.w;$('boxH').value=box.h}render();updateSelection();updateData();save();say('Letzten Schritt zurückgenommen.')};
+$('reset').onclick=()=>{snapshot();items=[];selected=null;render();save();say('Karton geleert. Mit „Zurück“ kannst du den Entwurf wiederherstellen.')};
+function model(){const p=Object.fromEntries(settingsIds.map(id=>[id,Number($(id).value)]));const count=items.filter(a=>a.kind==='glass').length,area=box?2*(box.w*box.h+box.w*p.height+box.h*p.height)/10000:0;const rows=[{name:'Trinkgläser',basis:`${count} Stück`,weight:count*285,cost:0,glass:true},{name:'Karton',basis:`${fmt(area,3)} m²`,weight:area*p.boxDensity,cost:area*p.boxRate}];for(const kind of ['cardboard','foam','corn']){const volume=kind==='corn'?(items.some(a=>a.kind==='corn')?freeArea()*p.height:0):items.filter(a=>a.kind===kind).reduce((s,a)=>s+a.w*a.h*p.height,0);const key=kind==='cardboard'?'card':kind;rows.push({name:names[kind],basis:`${fmt(volume/1000,3)} Liter`,weight:volume*p[key+'Density'],cost:volume/1000*p[key+'Rate']})}return {count,rows,weight:rows.reduce((s,r)=>s+r.weight,0),cost:rows.reduce((s,r)=>s+r.cost,0)}}
+function updateData(){const m=model();$('count').textContent=m.count;$('weight').textContent=m.weight>=1000?`${fmt(m.weight/1000,3)} kg`:`${fmt(m.weight)} g`;$('cost').textContent=money(m.cost);$('breakdown').innerHTML=m.rows.map(r=>`<tr><td>${r.name}</td><td>${r.basis}</td><td>${fmt(r.weight)} g</td><td>${r.glass?'—':money(r.cost)}</td></tr>`).join('')}
+$('dataButton').onclick=()=>{updateData();$('dataDialog').showModal()};$('closeData').onclick=()=>$('dataDialog').close();$('dataDialog').addEventListener('click',e=>{if(e.target===$('dataDialog')){const r=$('dataDialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('dataDialog').close()}});
+settingsIds.forEach(id=>$(id).addEventListener('change',()=>{if(!$(id).checkValidity()||$(id).value===''){$(id).reportValidity();$(id).value=$(id).defaultValue}updateData();save()}));
+try{const s=JSON.parse(localStorage.getItem('glaslabor-v1'));if(s&&s.box&&Number.isFinite(s.box.w)&&Number.isFinite(s.box.h)&&Array.isArray(s.items)){box=s.box;items=s.items.filter(a=>names[a.kind]&&[a.x,a.y,a.w,a.h].every(Number.isFinite));const oldCorn=items.find(a=>a.kind==='corn');items=items.filter(a=>a.kind!=='corn');if(oldCorn)items.push(oldCorn);items.forEach(a=>{if(!Number.isFinite(a.angle))a.angle=0});serial=Math.max(s.serial||0,...items.map(a=>a.id));$('boxW').value=box.w;$('boxH').value=box.h;settingsIds.forEach(id=>{if(s.settings?.[id]!=null){$(id).value=s.settings[id];if(!$(id).checkValidity()||!$(id).value)$(id).value=$(id).defaultValue}});say('Dein letzter Entwurf wurde wiederhergestellt.')}}catch{}
+render();
+
+</script><script>
+'use strict';
+// Educational 2D model with interactive DeviceMotion + pointer/keyboard fallback and deterministic 6s mode.
+// Coordinates: cm; time: s.
+const SHAKE_LEVELS={light:{label:'Leicht',accel:120},medium:{label:'Mittel',accel:450},strong:{label:'Stark',accel:1000}};
+const SHAKE_DT=1/120, SHAKE_STEPS=720;
+let shakeMode='interactive';
+
+$('modeInteractive').onclick=()=>setShakeMode('interactive');
+$('modeAuto').onclick=()=>setShakeMode('auto');
+function setShakeMode(mode){
+  shakeMode=mode;
+  $('modeInteractive').classList.toggle('active',mode==='interactive');
+  $('modeAuto').classList.toggle('active',mode==='auto');
+  $('interactiveOptions').hidden=mode!=='interactive';
+  $('autoOptions').hidden=mode!=='auto';
+}
+
+function makeShakeState(carton,layout,level='medium',threshold=32,mode='auto'){
+  return {box:{...carton},level,threshold,mode,step:0,corn:layout.some(a=>a.kind==='corn'),materials:layout.filter(a=>a.kind==='foam'||a.kind==='cardboard').map(a=>({...a})),glasses:layout.filter(a=>a.kind==='glass').map(a=>({...a,vx:0,vy:0,damage:0,peak:0,hits:0,source:''})),hits:0,peak:0,maxAccel:0}
+}
+
+let lastHapticTime=0;
+function vibrateImpact(broken,speed){
+  if(typeof navigator.vibrate!=='function'||shakeRun?.mode!=='interactive')return;
+  const now=performance.now();
+  if(now-lastHapticTime<65)return;
+  if(broken){lastHapticTime=now;navigator.vibrate([35,20,45]);}
+  else if(speed>22){lastHapticTime=now;navigator.vibrate(14);}
+}
+
+function impact(state,g,speed,factor,source){
+  const effective=speed*factor*(state.corn?.45:1);
+  if(effective<=8)return;
+  const wasBroken=g.damage>=1;
+  g.hits++;state.hits++;
+  if(effective>g.peak){g.peak=effective;g.source=source}
+  state.peak=Math.max(state.peak,effective);
+  g.damage=Math.min(2,g.damage+.45*(effective/state.threshold)**2);
+  vibrateImpact(!wasBroken&&g.damage>=1,effective);
+}
+
+function wallContact(state,g,nx,ny,depth){g.x+=nx*depth;g.y+=ny*depth;const v=g.vx*nx+g.vy*ny;if(v<0){impact(state,g,-v,.85,'Kartonwand');g.vx-=1.25*v*nx;g.vy-=1.25*v*ny}}
+function materialContact(state,g,r){const t=(r.angle||0)*Math.PI/180,c=Math.cos(t),s=Math.sin(t),dx=g.x-r.x,dy=g.y-r.y,lx=dx*c+dy*s,ly=-dx*s+dy*c;const qx=Math.max(-r.w/2,Math.min(r.w/2,lx)),qy=Math.max(-r.h/2,Math.min(r.h/2,ly));let nx=lx-qx,ny=ly-qy,d=Math.hypot(nx,ny),depth;
+ if(d>=4.25)return;
+ if(d>1e-8){nx/=d;ny/=d;depth=4.25-d}else{const ex=r.w/2-Math.abs(lx),ey=r.h/2-Math.abs(ly);if(ex<ey){nx=lx>=0?1:-1;ny=0;depth=4.25+ex}else{nx=0;ny=ly>=0?1:-1;depth=4.25+ey}}
+ const wx=nx*c-ny*s,wy=nx*s+ny*c;g.x+=wx*depth;g.y+=wy*depth;const v=g.vx*wx+g.vy*wy;if(v<0){const foam=r.kind==='foam';impact(state,g,-v,foam?.25:.6,foam?'Styropor':'Pappe');g.vx-=(foam?1.05:1.15)*v*wx;g.vy-=(foam?1.05:1.15)*v*wy}}
+function pairContact(state,a,b){let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>=8.5)return;if(d<1e-9){dx=1;dy=0;d=1e-9}const nx=dx/(d<1e-8?1:d),ny=dy/(d<1e-8?1:d),overlap=(8.5-d)/2;a.x-=nx*overlap;a.y-=ny*overlap;b.x+=nx*overlap;b.y+=ny*overlap;const closing=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(closing>0){impact(state,a,closing,1,'anderes Glas');impact(state,b,closing,1,'anderes Glas');const j=.6*closing;a.vx-=j*nx;a.vy-=j*ny;b.vx+=j*nx;b.vy+=j*ny}}
+
+function stepShake(state,customAx=null,customAy=null){
+  const dt=SHAKE_DT;
+  let ax,ay;
+  if(customAx!==null&&customAy!==null){
+    ax=customAx;ay=customAy;
+  }else{
+    if(state.step>=SHAKE_STEPS)return;
+    const t=state.step*dt,A=SHAKE_LEVELS[state.level].accel,envelope=Math.min(1,t/.35);
+    ax=A*envelope*(Math.sin(t*15)+.35*Math.sin(t*31));
+    ay=A*envelope*(.75*Math.cos(t*19)+.25*Math.sin(t*27));
+  }
+  const accelMag=Math.hypot(ax,ay);
+  if(accelMag>state.maxAccel)state.maxAccel=accelMag;
+  const damping=Math.exp(-(state.corn?18:1.5)*dt);
+  for(const g of state.glasses){g.vx=(g.vx+ax*dt)*damping;g.vy=(g.vy+ay*dt)*damping;g.x+=g.vx*dt;g.y+=g.vy*dt}
+  for(let pass=0;pass<4;pass++){
+    for(const g of state.glasses){
+      for(const r of state.materials)materialContact(state,g,r);
+      if(g.x<4.25)wallContact(state,g,1,0,4.25-g.x);
+      if(g.x>state.box.w-4.25)wallContact(state,g,-1,0,g.x-(state.box.w-4.25));
+      if(g.y<4.25)wallContact(state,g,0,1,4.25-g.y);
+      if(g.y>state.box.h-4.25)wallContact(state,g,0,-1,g.y-(state.box.h-4.25));
+    }
+    for(let i=0;i<state.glasses.length;i++)for(let j=i+1;j<state.glasses.length;j++)pairContact(state,state.glasses[i],state.glasses[j]);
+  }
+  state.step++;
+}
+
+function shakeCounts(state){return state.glasses.reduce((o,g)=>{o[g.damage>=1?'broken':g.damage>=.45?'cracked':'intact']++;return o},{intact:0,cracked:0,broken:0})}
+
+let shakeRun=null,shakeFrameId=0,shakeLastTime=null,shakeAccumulator=0;
+
+// Interactive sensor + pointer/keyboard state
+const sensorState={
+  listening:false,
+  hasData:false,
+  gravInit:false,
+  gravX:0,gravY:0,
+  ax:0,ay:0,
+  lastEventTime:0
+};
+const pointerShake={
+  active:false,
+  pointerId:null,
+  lastX:0,lastY:0,lastTime:0,
+  vx:0,vy:0,
+  ax:0,ay:0,
+  offsetX:0,offsetY:0
+};
+const keyShake={ax:0,ay:0};
+
+function setSensorStatus(kind,text){
+  const dot=$('sensorDot');
+  dot.classList.remove('active','warn');
+  if(kind==='active')dot.classList.add('active');
+  else if(kind==='warn')dot.classList.add('warn');
+  $('sensorStatusText').textContent=text;
+}
+
+function screenAngle(){
+  if(screen.orientation&&Number.isFinite(screen.orientation.angle))return screen.orientation.angle;
+  if(typeof window.orientation==='number')return window.orientation;
+  return 0;
+}
+
+function onDeviceMotion(e){
+  if(!shakeRun?.running||shakeRun.mode!=='interactive')return;
+  let lx=null,ly=null;
+  if(e.acceleration&&e.acceleration.x!==null&&e.acceleration.y!==null){
+    lx=e.acceleration.x;ly=e.acceleration.y;
+  }else if(e.accelerationIncludingGravity&&e.accelerationIncludingGravity.x!==null&&e.accelerationIncludingGravity.y!==null){
+    const rx=e.accelerationIncludingGravity.x,ry=e.accelerationIncludingGravity.y;
+    if(!sensorState.gravInit){sensorState.gravX=rx;sensorState.gravY=ry;sensorState.gravInit=true;}
+    sensorState.gravX=0.9*sensorState.gravX+0.1*rx;
+    sensorState.gravY=0.9*sensorState.gravY+0.1*ry;
+    lx=rx-sensorState.gravX;ly=ry-sensorState.gravY;
+  }
+  if(lx===null||ly===null)return;
+  if(!sensorState.hasData){
+    sensorState.hasData=true;
+    setSensorStatus('active','Bewegungssensor aktiv – Gerät jetzt schütteln!');
+  }
+  sensorState.lastEventTime=performance.now();
+  const mag=Math.hypot(lx,ly);
+  if(mag<0.45){sensorState.ax=0;sensorState.ay=0;return;}
+  // Rotate device axes to match screen orientation and convert m/s^2 -> cm/s^2 (inertial frame)
+  const angle=((screenAngle()%360)+360)%360;
+  let sx=-lx,sy=ly;
+  if(angle===90){sx=ly;sy=lx;}
+  else if(angle===180){sx=lx;sy=-ly;}
+  else if(angle===270){sx=-ly;sy=-lx;}
+  const sens=Number($('sensorSensitivity').value)||1;
+  sensorState.ax=Math.max(-3500,Math.min(3500,sx*100*sens));
+  sensorState.ay=Math.max(-3500,Math.min(3500,sy*100*sens));
+}
+
+function startSensorListener(){
+  if(sensorState.listening)return;
+  sensorState.hasData=false;
+  sensorState.gravInit=false;
+  sensorState.ax=0;sensorState.ay=0;
+  window.addEventListener('devicemotion',onDeviceMotion);
+  sensorState.listening=true;
+}
+
+function stopSensorListener(){
+  if(!sensorState.listening)return;
+  window.removeEventListener('devicemotion',onDeviceMotion);
+  sensorState.listening=false;
+  sensorState.ax=0;sensorState.ay=0;
+}
+
+function sceneCoords(e){
+  const p=new DOMPoint(e.clientX,e.clientY),m=$('shakeScene').getScreenCTM();
+  return m?p.matrixTransform(m.inverse()):{x:0,y:0};
+}
+
+$('shakeScene').addEventListener('pointerdown',e=>{
+  if(!shakeRun?.running||shakeRun.mode!=='interactive')return;
+  e.preventDefault();
+  $('shakeScene').setPointerCapture?.(e.pointerId);
+  const p=sceneCoords(e);
+  pointerShake.active=true;
+  pointerShake.pointerId=e.pointerId;
+  pointerShake.lastX=p.x;
+  pointerShake.lastY=p.y;
+  pointerShake.lastTime=performance.now();
+  pointerShake.vx=0;pointerShake.vy=0;pointerShake.ax=0;pointerShake.ay=0;
+  $('shakeStage').classList.add('dragging');
+});
+
+window.addEventListener('pointermove',e=>{
+  if(!pointerShake.active||e.pointerId!==pointerShake.pointerId)return;
+  const now=performance.now(),dt=Math.max((now-pointerShake.lastTime)/1000,0.008);
+  const p=sceneCoords(e),dx=p.x-pointerShake.lastX,dy=p.y-pointerShake.lastY;
+  const nvx=dx/dt,nvy=dy/dt;
+  // Inertial acceleration opposite to carton movement, clamped for stability
+  pointerShake.ax=Math.max(-3200,Math.min(3200,-(nvx-pointerShake.vx)/dt*0.35));
+  pointerShake.ay=Math.max(-3200,Math.min(3200,-(nvy-pointerShake.vy)/dt*0.35));
+  pointerShake.vx=nvx;pointerShake.vy=nvy;
+  pointerShake.lastX=p.x;pointerShake.lastY=p.y;pointerShake.lastTime=now;
+  pointerShake.offsetX=Math.max(-2.2,Math.min(2.2,pointerShake.offsetX+dx*0.4));
+  pointerShake.offsetY=Math.max(-2.2,Math.min(2.2,pointerShake.offsetY+dy*0.4));
+});
+
+function endPointerShake(){
+  if(!pointerShake.active)return;
+  pointerShake.active=false;
+  pointerShake.vx=0;pointerShake.vy=0;pointerShake.ax=0;pointerShake.ay=0;
+  $('shakeStage').classList.remove('dragging');
+}
+window.addEventListener('pointerup',endPointerShake);
+window.addEventListener('pointercancel',endPointerShake);
+
+$('shakeScene').addEventListener('keydown',e=>{
+  if(!shakeRun?.running||shakeRun.mode!=='interactive')return;
+  const impulse=900;
+  if(e.key==='ArrowLeft'||e.key==='a'){e.preventDefault();keyShake.ax=impulse;}
+  else if(e.key==='ArrowRight'||e.key==='d'){e.preventDefault();keyShake.ax=-impulse;}
+  else if(e.key==='ArrowUp'||e.key==='w'){e.preventDefault();keyShake.ay=impulse;}
+  else if(e.key==='ArrowDown'||e.key==='s'){e.preventDefault();keyShake.ay=-impulse;}
+});
+$('shakeScene').addEventListener('keyup',e=>{
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','a','d','w','s'].includes(e.key)){keyShake.ax=0;keyShake.ay=0;}
+});
+
+function shakeGeometry(a,fill){return a.kind==='glass'?`<circle cx="${a.x}" cy="${a.y}" r="4.25" fill="${fill}"/>`:`<rect x="${a.x-a.w/2}" y="${a.y-a.h/2}" width="${a.w}" height="${a.h}" transform="rotate(${a.angle||0} ${a.x} ${a.y})" fill="${fill}"/>`}
+
+function drawShake(curAx=0,curAy=0){
+  if(!shakeRun)return;
+  const s=shakeRun.state,glasses=s.glasses,solids=[...s.materials,...glasses],b=s.box;
+  let html=`<rect x="-.6" y="-.6" width="${b.w+1.2}" height="${b.h+1.2}" fill="#bc9b6b" rx=".2"/><rect width="${b.w}" height="${b.h}" fill="#f6ead3"/>`;
+  if(s.corn)html+=`<defs><mask id="shake-free" maskUnits="userSpaceOnUse" x="0" y="0" width="${b.w}" height="${b.h}"><rect width="${b.w}" height="${b.h}" fill="white"/>${solids.map(a=>shakeGeometry(a,'black')).join('')}</mask></defs><rect width="${b.w}" height="${b.h}" fill="url(#shake-corn)" mask="url(#shake-free)"/>`;
+  html+=s.materials.map(a=>shakeGeometry(a,a.kind==='foam'?'url(#shake-foam)':'url(#shake-card)')).join('');
+  for(let i=0;i<glasses.length;i++){
+    const g=glasses[i],{x,y}=g,broken=g.damage>=1,crack=g.damage>=.45,color=broken?'#b24e35':crack?'#b47c20':'#397f6c';
+    html+=`<g><circle cx="${x}" cy="${y}" r="4.25" fill="${broken?'#f3d1c2':crack?'#f7e8bc':'#d8ede1'}" stroke="${color}" stroke-width=".13"/><circle cx="${x}" cy="${y}" r="3.7" fill="none" stroke="${color}" stroke-opacity=".35" stroke-width=".06"/>${crack?`<path d="M ${x-.6} ${y-4} l -.4 1.8 1.5 1.3 -1 1.3 1.3 1.8 -.5 1.8 M ${x+.5} ${y-.9} l 1.8 -.6 1.7 .7 ${broken?`M ${x-.5} ${y+.4} l -2 -.7 -1.3 1.2 M ${x+.4} ${y+1.8} l 2 -.5 1.4 1.1`:''}" fill="none" stroke="${color}" stroke-width="${broken?.2:.11}"/>`:''}<text x="${x}" y="${y+.35}" text-anchor="middle" font-size=".9" fill="${color}" font-weight="700">${i+1}</text></g>`;
+  }
+  $('shakeDrawing').innerHTML=html;
+  const t=s.step*SHAKE_DT;
+  let tx=0,ty=0;
+  if(shakeRun.running&&!$('reduceShake').checked){
+    if(shakeRun.mode==='auto'){
+      const move=Math.min(1,t/.35)*({light:.12,medium:.25,strong:.45}[s.level]);
+      tx=move*Math.sin(t*15);ty=move*.7*Math.cos(t*19);
+    }else{
+      tx=pointerShake.offsetX+Math.max(-1.2,Math.min(1.2,-curAx/1200));
+      ty=pointerShake.offsetY+Math.max(-1.2,Math.min(1.2,-curAy/1200));
+    }
+  }
+  $('shakeDrawing').setAttribute('transform',`translate(${tx} ${ty})`);
+  if(shakeRun.mode==='auto')$('shakeProgress').value=s.step;
+  const counts=shakeCounts(s);
+  $('shakeLive').textContent=(shakeRun.mode==='auto'?`${fmt(t,1)} / 6 s`:`${fmt(t,1)} s geschüttelt`)+` · ${counts.intact} unbeschädigt · ${counts.cracked} mit Rissen · ${counts.broken} zerbrochen`;
+  if(shakeRun.mode==='interactive'){
+    const mps2=Math.hypot(curAx,curAy)/100;
+    $('accelValue').textContent=`${fmt(mps2,1)} m/s²`;
+    $('accelFill').style.width=`${Math.min(100,mps2/20*100)}%`;
+  }
+}
+
+function shakeResult(cancelled=false){
+  const s=shakeRun.state,c=shakeCounts(s);
+  $('shakeResult').hidden=false;
+  $('shakeSummary').textContent=`${c.intact} von ${s.glasses.length} Gläsern unbeschädigt`;
+  const modeInfo=shakeRun.mode==='interactive'?`Interaktiver Test (${fmt(s.step*SHAKE_DT,1)} s · Spitze ${fmt(s.maxAccel/100,1)} m/s²)`:`Stufe: ${SHAKE_LEVELS[s.level].label}`;
+  $('shakeDetails').textContent=`${c.cracked} mit Rissen · ${c.broken} zerbrochen · ${modeInfo}. Ergebnis ausschließlich unter den gewählten Modellannahmen.`;
+  $('shakeRows').innerHTML=s.glasses.map((g,i)=>`<tr><td>Glas ${i+1}</td><td>${g.damage>=1?'Zerbrochen':g.damage>=.45?'Risse':'Unbeschädigt'}</td><td>${g.source||'Kein relevanter Stoß'}</td><td>${fmt(g.damage*100,0)} %</td></tr>`).join('');
+  $('shakeState').textContent=cancelled?'Test abgebrochen':'Test abgeschlossen';
+  $('shakeHint').textContent=c.broken||c.cracked?'Wo entstehen Stöße? Vergleicht einen Entwurf mit weniger Freiraum oder gezielter Polsterung.':'Unter diesen Annahmen unbeschädigt. Hält das Ergebnis auch bei stärkerer Bewegung oder einer niedrigeren Bruchschwelle?';
+}
+
+function currentInteractiveAccel(){
+  // Decay pointer acceleration quickly between move events; spring offset back to center
+  if(!pointerShake.active){
+    pointerShake.offsetX*=0.86;pointerShake.offsetY*=0.86;
+  }else if(performance.now()-pointerShake.lastTime>30){
+    pointerShake.ax*=0.7;pointerShake.ay*=0.7;
+  }
+  const staleSensor=performance.now()-sensorState.lastEventTime>250;
+  const sax=staleSensor?0:sensorState.ax;
+  const say=staleSensor?0:sensorState.ay;
+  return [sax+pointerShake.ax+keyShake.ax,say+pointerShake.ay+keyShake.ay];
+}
+
+function shakeTick(now){
+  if(!shakeRun?.running)return;
+  if(shakeLastTime===null)shakeLastTime=now;
+  shakeAccumulator+=Math.min((now-shakeLastTime)/1000,.1);
+  shakeLastTime=now;
+
+  if(shakeRun.mode==='auto'){
+    while(shakeAccumulator>=SHAKE_DT&&shakeRun.state.step<SHAKE_STEPS){
+      stepShake(shakeRun.state);shakeAccumulator-=SHAKE_DT;
+    }
+    drawShake();
+    if(shakeRun.state.step>=SHAKE_STEPS){
+      shakeRun.running=false;drawShake();shakeResult();
+      $('stopShake').disabled=true;$('repeatShake').disabled=false;
+      return;
+    }
+  }else{
+    const [ax,ay]=currentInteractiveAccel();
+    while(shakeAccumulator>=SHAKE_DT){
+      stepShake(shakeRun.state,ax,ay);shakeAccumulator-=SHAKE_DT;
+    }
+    // Check if sensor hasn't sent data after 1.2s
+    if(!sensorState.hasData&&shakeRun.state.step>144&&$('sensorStatusText').textContent.includes('wird initialisiert')){
+      setSensorStatus('warn','Kein Bewegungssensor erkannt – Karton mit Maus, Touch oder Pfeiltasten schütteln.');
+    }
+    drawShake(ax,ay);
+  }
+  shakeFrameId=requestAnimationFrame(shakeTick);
+}
+
+async function launchShake(){
+  if(!box||!items.some(a=>a.kind==='glass')){say('Lege zuerst einen Karton an und füge mindestens ein Glas hinzu.',true);return}
+  if(drag){say('Beende zuerst das Platzieren des Bausteins.',true);return}
+  const threshold=Number($('breakThreshold').value);
+  if(!Number.isFinite(threshold)||threshold<15||threshold>80){$('breakThreshold').reportValidity();return}
+
+  // Request iOS 13+ DeviceMotion permission synchronously inside click handler before any await
+  let iosPermissionPromise=null;
+  if(shakeMode==='interactive'&&typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){
+    try{iosPermissionPromise=DeviceMotionEvent.requestPermission();}catch{}
+  }
+
+  cancelAnimationFrame(shakeFrameId);
+  const interactive=shakeMode==='interactive';
+  shakeRun={running:true,mode:shakeMode,state:makeShakeState(box,items,$('shakeLevel').value,threshold,shakeMode)};
+  shakeLastTime=null;shakeAccumulator=0;
+  pointerShake.offsetX=0;pointerShake.offsetY=0;pointerShake.ax=0;pointerShake.ay=0;
+  keyShake.ax=0;keyShake.ay=0;
+
+  $('shakeResult').hidden=true;
+  $('sensorBar').hidden=!interactive;
+  $('shakeProgress').hidden=interactive;
+  $('shakeStage').classList.toggle('interactive',interactive);
+  $('shakeState').textContent=interactive?'Interaktiver Schütteltest':'Schütteltest läuft';
+  $('shakeHint').textContent=interactive?'Schüttle dein Gerät (oder ziehe den Karton mit Maus/Touch). Klicke danach auf „Test auswerten“.':'Dein Entwurf bleibt unverändert. Nach dem Test kannst du ihn verbessern.';
+  $('stopShake').textContent=interactive?'Test auswerten':'Abbrechen';
+  $('stopShake').disabled=false;
+  $('repeatShake').disabled=true;
+  $('accelValue').textContent='0,0 m/s²';
+  $('accelFill').style.width='0%';
+  $('shakeScene').setAttribute('viewBox',`-3 -3 ${box.w+6} ${box.h+6}`);
+  if(!$('shakeDialog').open)$('shakeDialog').showModal();
+
+  if(interactive){
+    if(!window.isSecureContext){
+      setSensorStatus('warn','Sensoren benötigen HTTPS – Karton mit Maus, Touch oder Pfeiltasten schütteln.');
+    }else if(typeof DeviceMotionEvent==='undefined'){
+      setSensorStatus('warn','Kein Bewegungssensor verfügbar – Karton mit Maus, Touch oder Pfeiltasten schütteln.');
+    }else if(iosPermissionPromise){
+      setSensorStatus('warn','Sensor-Freigabe wird angefragt…');
+      try{
+        const res=await iosPermissionPromise;
+        if(res==='granted'){setSensorStatus('active','Bewegungssensor aktiv – Gerät jetzt schütteln!');startSensorListener();}
+        else setSensorStatus('warn','Sensor-Zugriff abgelehnt – Karton mit Maus, Touch oder Pfeiltasten schütteln.');
+      }catch{
+        setSensorStatus('warn','Sensor nicht verfügbar – Karton mit Maus, Touch oder Pfeiltasten schütteln.');
+      }
+    }else{
+      setSensorStatus('warn','Bewegungssensor wird initialisiert… (oder Karton ziehen)');
+      startSensorListener();
+    }
+  }else{
+    stopSensorListener();
+  }
+
+  drawShake();
+  shakeFrameId=requestAnimationFrame(shakeTick);
+}
+
+function finishOrCancelShake(){
+  cancelAnimationFrame(shakeFrameId);
+  stopSensorListener();
+  endPointerShake();
+  if(shakeRun?.running){
+    shakeRun.running=false;
+    drawShake();
+    if(shakeRun.mode==='interactive'){
+      shakeResult(false);
+    }else{
+      $('shakeState').textContent='Test abgebrochen';
+      $('shakeHint').textContent='Kein vollständiges Testergebnis. Du kannst den Test erneut starten.';
+    }
+    $('stopShake').disabled=true;$('repeatShake').disabled=false;
+  }
+}
+
+function closeShakeDialog(){
+  cancelAnimationFrame(shakeFrameId);
+  stopSensorListener();
+  endPointerShake();
+  if(shakeRun)shakeRun.running=false;
+  $('shakeDialog').close();
+}
+
+$('startShake').onclick=launchShake;
+$('repeatShake').onclick=launchShake;
+$('stopShake').onclick=finishOrCancelShake;
+$('closeShake').onclick=closeShakeDialog;
+$('improveShake').onclick=closeShakeDialog;
+$('shakeDialog').addEventListener('cancel',closeShakeDialog);
+$('shakeDialog').addEventListener('close',()=>{cancelAnimationFrame(shakeFrameId);stopSensorListener();endPointerShake();if(shakeRun)shakeRun.running=false;});
+$('reduceShake').checked=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+</script></body></html>
